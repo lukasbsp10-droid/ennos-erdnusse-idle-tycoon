@@ -452,7 +452,7 @@ try{const o=JSON.parse(localStorage.getItem(RKEY));if(o&&/^[0-9a-f-]{36}$/.test(
 const keepMe=()=>{try{me?localStorage.setItem(RKEY,JSON.stringify(me)):localStorage.removeItem(RKEY)}catch(e){}};
 const uuid=()=>{const a=crypto.getRandomValues(new Uint8Array(16));a[6]=a[6]&15|64;a[8]=a[8]&63|128;return[...a].map((v,i)=>([4,6,8,10].includes(i)?'-':'')+v.toString(16).padStart(2,'0')).join('')};
 async function rpc(body){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(API,body?{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify(body),signal:c.signal}:{signal:c.signal});const d=await r.json();if(!d||!d.ok)throw ERR[d?.code]?d.code:'net';return d}catch(e){throw ERR[e]?e:'net'}finally{clearTimeout(t)}}
-async function sync(name){if(busy)return false;busy=1;lbT=0;const who=me||(name?{id:uuid(),name}:null);
+async function sync(name){while(name&&busy)await new Promise(r=>setTimeout(r,80));if(busy)return false;busy=1;lbT=0;const who=me||(name?{id:uuid(),name}:null);
  try{const old=lb?.me,d=await rpc(who?{id:who.id,harv:Math.floor(S.all.harv),...(name?{name}:{})}:null);if(name){me={id:who.id,name:d.me.name};keepMe()}
   if(me&&!name&&!d.me){me=null;keepMe()}
   const n=d.me;if(old&&n&&old.name===n.name){if(n.placeWeek<old.placeWeek)toast(`Du bist jetzt Platz ${n.placeWeek}!`,'Weiter so, die Woche läuft noch.');else if(n.placeWeek>old.placeWeek){const a=d.week[n.placeWeek-2];toast(a?`${a.name} hat dich überholt!`:'Du wurdest überholt!',`Du bist jetzt Platz ${n.placeWeek}.`)}}
