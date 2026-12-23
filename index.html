@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Ennos Erdnüsse</title>
-<meta name="claude:search" content="Ein Idle-Tycoon-Spiel auf einem bunten Cartoon-Bauernhof: Enno läuft übers Feld, erntet Erdnüsse und verkauft sie am Stand. Man tippt Pflanzen an, kauft Upgrades, baut eine Erdnussfabrik, belädt Lieferwagen, verscheucht Krähen, sammelt Erfolge und Hüte und startet mit goldenen Erdnüssen neu. Farm game, idle clicker, peanut tycoon.">
+<meta name="claude:search" content="Ein Idle-Tycoon-Spiel auf einem bunten Cartoon-Bauernhof: Enno läuft übers Feld, erntet Erdnüsse und verkauft sie am Stand. Man tippt Pflanzen an, kauft Upgrades, baut eine Erdnussfabrik, belädt Lieferwagen, verscheucht Krähen, sammelt Erfolge und Hüte, misst sich in einer Online-Rangliste und startet mit goldenen Erdnüssen neu. Farm game, idle clicker, peanut tycoon.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#a8642c">
@@ -36,8 +36,8 @@ h1{font-size:24px;line-height:1;color:#fff6da;background:linear-gradient(#c07a3a
 #rain{background:#d5f1ff;border-color:#3a8fbd;padding:3px 14px}
 #toast{position:absolute;left:50%;top:74px;transform:translate(-50%,-30px);opacity:0;transition:.35s;background:#ffd437;border:3px solid #b56c0b;border-radius:16px;padding:9px 18px;text-align:center;box-shadow:0 5px 0 #5c300f55;pointer-events:none;width:max-content;max-width:86%;z-index:3}
 #toast.on{transform:translate(-50%,0);opacity:1}#toast b{display:block;font-size:19px}#toast span{font-size:15px}
-#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:0 12px 10px}
-#tabs button{height:44px;border-radius:12px;background:#6d3a14;color:#ffe9b8;font-size:16px;position:relative}
+#tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:0 12px 10px}
+#tabs button{height:44px;padding:0 2px;border-radius:12px;background:#6d3a14;color:#ffe9b8;font-size:16px;position:relative}
 #tabs [aria-selected=true]{background:var(--cream);color:var(--ink)}
 #tabs .dot::after{content:"";position:absolute;right:5px;top:5px;width:11px;height:11px;border-radius:9px;background:#ff5338;border:2px solid #fff}
 .up .bar{height:8px;margin-top:5px}.hint{animation:hint 1s infinite}@keyframes hint{50%{box-shadow:0 0 0 6px #ffd437}}
@@ -46,6 +46,15 @@ h1{font-size:24px;line-height:1;color:#fff6da;background:linear-gradient(#c07a3a
 .ach{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;background:#e5cfa0;border-radius:14px;padding:8px;color:#6a4b28}
 .ach.ok{background:var(--cream);color:var(--ink)}.ach svg{width:44px;height:44px;filter:grayscale(1) opacity(.45)}.ach.ok svg{filter:none}
 .ach b{font-size:17px;line-height:1.1;display:block}.ach p{font-size:14px;line-height:1.25}
+#rank{display:none;pointer-events:auto;cursor:pointer;color:var(--ink);padding:3px 14px}#rank.on{display:flex}
+#per{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#6d3a14;border-radius:13px;padding:4px}#per button{height:44px;border-radius:10px;background:none;color:#ffe9b8}#per [aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.pl{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--cream);border-radius:14px;padding:7px 14px 7px 8px;box-shadow:0 3px 0 #5c300f}
+.pl>i{font:20px/38px "Lilita One";height:38px;text-align:center;border-radius:50%;width:38px;background:#e5cfa0}
+.pl.p1>i{background:#ffc928}.pl.p2>i{background:#cfd6de}.pl.p3>i{background:#dd9a5b}.pl.big>i{font-size:15px}
+.pl.me{background:#ffe48a;outline:3px solid #b56c0b;outline-offset:-3px}
+.pl b{display:block;font-size:18px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pl small{font-size:14px;color:#6d4826}.pl strong{font:19px "Lilita One";text-align:right}.pl strong small{display:block;font:700 13px Nunito}
+#nick{width:100%;min-height:46px;font:700 17px Nunito;border:2px solid var(--wood);border-radius:12px;background:#fff;color:var(--ink);padding:0 12px;margin-top:8px}
+#lbE{color:#a32114}#lbE:empty{display:none}
 #hats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
 #hats button{border-radius:12px;background:#bfe38a;border:3px solid transparent;padding:6px 2px;font-size:14px;min-height:44px}
 #hats button:disabled{background:#dccba6;color:#6a563a;cursor:default}#hats [aria-pressed=true]{border-color:#b56c0b;background:#ffd437}
@@ -108,11 +117,11 @@ body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 45%}
 <div class="chip" id="gn" hidden><svg viewBox="0 0 40 40"><use href="#nutg"/></svg><b id="gold">0</b></div>
 <div id="tools"><button id="snd" aria-label="Ton an oder aus"><svg viewBox="0 0 24 24" fill="none" stroke="#4a2a12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#4a2a12"/><path id="sndW" d="M16.500 9q2 3 0 6M19 6.500q4 5.500 0 11"/></svg></button>
 <button id="menu" aria-label="Menü"><svg viewBox="0 0 24 24" stroke="#4a2a12" stroke-width="3.200" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button></div></div>
-<div id="ev"><div class="chip" id="boost" hidden><b>×3</b><small id="boostT"></small></div><div class="chip" id="rain" hidden><small>Regen: wächst doppelt so schnell</small></div></div>
+<div id="ev"><button class="chip" id="rank"><b id="rankN"></b><small>diese Woche</small></button><div class="chip" id="boost" hidden><b>×3</b><small id="boostT"></small></div><div class="chip" id="rain" hidden><small>Regen: wächst doppelt so schnell</small></div></div>
 <div id="toast" role="status"><b id="toA"></b><span id="toB"></span></div>
 <div id="goal"><div><p id="gT"></p><div class="bar"><i id="gB"></i></div></div><button class="btn gold" id="gC"></button></div>
 </main>
-<aside id="shop"><header><h2>Hofladen</h2><div id="amt" role="group" aria-label="Kaufmenge"><button data-n="1">×1</button><button data-n="10">×10</button><button data-n="0">Max</button></div></header><div id="tabs" role="tablist"><button role="tab" data-t="hof">Hof</button><button role="tab" data-t="fab">Fabrik</button><button role="tab" data-t="gol">Gold</button><button role="tab" data-t="erf">Erfolge</button></div><div id="list"></div></aside>
+<aside id="shop"><header><h2>Hofladen</h2><div id="amt" role="group" aria-label="Kaufmenge"><button data-n="1">×1</button><button data-n="10">×10</button><button data-n="0">Max</button></div></header><div id="tabs" role="tablist"><button role="tab" data-t="hof">Hof</button><button role="tab" data-t="fab">Fabrik</button><button role="tab" data-t="gol">Gold</button><button role="tab" data-t="erf">Erfolge</button><button role="tab" data-t="rang">Rang</button></div><div id="list"></div></aside>
 
 <dialog id="off"><img src="enno.webp" alt="Enno"><h2>Willkommen zurück!</h2><p id="offT"></p><button class="btn gold" id="offB">Einsammeln</button></dialog>
 <dialog id="mn"><h2>Menü</h2><p id="stats"></p><div class="two"><button class="btn" id="mTon"></button><button class="btn" id="mMus"></button></div>
@@ -427,12 +436,44 @@ function buy(u,n){const l=S.lv[u.id];let b;if(n){b={n:1,c:cost(u,l)}}else b=bulk
 const row=(u,x='')=>`<section class="up"><span>${svg(u.i||'<use href="#nutg"/>')}</span><div><b>${u.n}</b><p id="d-${u.id}"></p>${x}</div><button class="btn${u.i?'':' gold'}" id="b-${u.id}"></button></section>`;
 const TABS={hof:UPS.map(u=>row(u)).join(''),fab:PROD.map(u=>row(u,`<div class="bar"><i id="f-${u.id}"></i></div>`)).join(''),
 gol:`<div class="card"><b>Hof verkaufen</b><p>Fang neu an und nimm goldene Erdnüsse mit. Jede bringt dauerhaft 10 % mehr Münzen, auch wenn du sie ausgibst.</p><p id="prT"></p><button class="btn gold" id="prB">Hof verkaufen</button></div><div class="card"><b id="gF"></b></div>`+GU.map(u=>row({...u,id:'g'+u.id})).join(''),
-erf:`<div class="card"><b>Ennos Hüte</b><p id="aN"></p><div id="hats">${HATS.map(([n,k],i)=>`<button data-i="${i}"></button>`).join('')}</div></div>`+ACH.map(([i,n,d])=>`<div class="ach" id="a-${i}"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 22 7 38l7-3 4 4 2-10 2 10 4-4 7 3-4-16z" fill="#e8452f" ${O}/><circle cx="20" cy="16" r="13" fill="#ffd437" ${O}/><g transform="translate(10 6) scale(.5)"><use href="#nut"/></g></svg><div><b>${n}</b><p>${d}</p></div></div>`).join('')};
+erf:`<div class="card"><b>Ennos Hüte</b><p id="aN"></p><div id="hats">${HATS.map(([n,k],i)=>`<button data-i="${i}"></button>`).join('')}</div></div>`+ACH.map(([i,n,d])=>`<div class="ach" id="a-${i}"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 22 7 38l7-3 4 4 2-10 2 10 4-4 7 3-4-16z" fill="#e8452f" ${O}/><circle cx="20" cy="16" r="13" fill="#ffd437" ${O}/><g transform="translate(10 6) scale(.5)"><use href="#nut"/></g></svg><div><b>${n}</b><p>${d}</p></div></div>`).join(''),
+rang:`<div class="card" id="join"><b>Spiel gegen deine Freunde!</b><p>Es zählt, wer die meisten Erdnusspflanzen erntet. Nimm einen Spitznamen, nicht deinen vollen Namen: Alle, die das Spiel öffnen, können ihn sehen.</p><input id="nick" maxlength="16" placeholder="Dein Spitzname" autocomplete="off" aria-label="Dein Spitzname"><button class="btn" id="joinB">Mitmachen</button></div><p class="card" id="lbE" role="alert"></p><div id="per" role="group" aria-label="Zeitraum"><button data-p="week">Diese Woche</button><button data-p="all">Gesamt</button></div><div id="lb" style="display:grid;gap:8px"></div><div class="card" id="mine" hidden><p id="mineT"></p><div class="two"><button class="btn gold" id="ren">Umbenennen</button><button class="btn red" id="leave">Austreten</button></div></div>`};
 $('list').remove();for(const k in TABS){const d=document.createElement('div');d.id='t-'+k;d.className='list';d.innerHTML=TABS[k];$('shop').append(d)}
-let tab='hof';const setTab=t=>{tab=t;for(const b of $('tabs').children){const on=b.dataset.t===t;b.setAttribute('aria-selected',on);$('t-'+b.dataset.t).hidden=!on}$('amt').style.visibility=t==='hof'||t==='fab'?'':'hidden';ui()};
+let tab='hof';const setTab=t=>{tab=t;for(const b of $('tabs').children){const on=b.dataset.t===t;b.setAttribute('aria-selected',on);$('t-'+b.dataset.t).hidden=!on}$('amt').style.visibility=t==='hof'||t==='fab'?'':'hidden';if(t==='rang'){drawLb();if(!lb||lbT>5)sync()}ui()};
 for(const b of $('tabs').children)b.onclick=()=>setTab(b.dataset.t);
 for(const u of ALL)$('b-'+u.id).onclick=()=>buy(u);
 const free=()=>S.gold-S.spent;
+/* ---------- Online-Rangliste ---------- */
+const API=window.RANG_API||'https://erdnuss-rangliste.higgsfield.app/api/score',RKEY='ennos-rang-1',SITE='https://lukasbsp10-droid.github.io/ennos-erdnusse-idle-tycoon/';
+const TIERS=[[1e6,'Erdnusskönig'],[3e5,'Diamant'],[1e5,'Platin'],[25e3,'Gold'],[5e3,'Silber'],[500,'Bronze'],[0,'Keimling']],tier=n=>TIERS.find(t=>n>=t[0])[1];
+const ERR={taken:'Den Namen gibt es schon. Nimm einen anderen.',name:'Bitte 2 bis 16 Zeichen: Buchstaben, Zahlen, Leerzeichen, Punkt, Strich.',full:'Die Rangliste ist voll.',net:'Die Rangliste ist gerade nicht erreichbar. Weiterspielen geht trotzdem.'};
+let me=null,lb=null,per='week',busy=0,lbT=0,ren=0;
+try{const o=JSON.parse(localStorage.getItem(RKEY));if(o&&/^[0-9a-f-]{36}$/.test(o.id)&&typeof o.name==='string')me={id:o.id,name:o.name.slice(0,16)}}catch(e){}
+const keepMe=()=>{try{me?localStorage.setItem(RKEY,JSON.stringify(me)):localStorage.removeItem(RKEY)}catch(e){}};
+const uuid=()=>{const a=crypto.getRandomValues(new Uint8Array(16));a[6]=a[6]&15|64;a[8]=a[8]&63|128;return[...a].map((v,i)=>([4,6,8,10].includes(i)?'-':'')+v.toString(16).padStart(2,'0')).join('')};
+async function rpc(body){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(API,body?{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify(body),signal:c.signal}:{signal:c.signal});const d=await r.json();if(!d||!d.ok)throw ERR[d?.code]?d.code:'net';return d}catch(e){throw ERR[e]?e:'net'}finally{clearTimeout(t)}}
+async function sync(name){if(busy)return false;busy=1;lbT=0;const who=me||(name?{id:uuid(),name}:null);
+ try{const old=lb?.me,d=await rpc(who?{id:who.id,harv:Math.floor(S.all.harv),...(name?{name}:{})}:null);if(name){me={id:who.id,name:d.me.name};keepMe()}
+  if(me&&!name&&!d.me){me=null;keepMe()}
+  const n=d.me;if(old&&n&&old.name===n.name){if(n.placeWeek<old.placeWeek)toast(`Du bist jetzt Platz ${n.placeWeek}!`,'Weiter so, die Woche läuft noch.');else if(n.placeWeek>old.placeWeek){const a=d.week[n.placeWeek-2];toast(a?`${a.name} hat dich überholt!`:'Du wurdest überholt!',`Du bist jetzt Platz ${n.placeWeek}.`)}}
+  if(me&&n&&me.name!==n.name){me.name=n.name;keepMe()}
+  lb=d;$('lbE').textContent='';return true}
+ catch(e){$('lbE').textContent=ERR[e]+(e==='net'&&!/github\.io$/.test(location.hostname)?' Online spielst du unter '+SITE:'');return false}
+ finally{busy=0;drawLb()}}
+function drawLb(){
+ $('join').hidden=!!me&&!ren;$('joinB').textContent=ren?'Namen speichern':'Mitmachen';$('mine').hidden=!me||!!ren;
+ for(const b of $('per').children)b.setAttribute('aria-pressed',b.dataset.p===per);
+ const m=me&&lb?.me;$('rank').classList.toggle('on',!!m);if(m){$('rankN').textContent='Platz '+m.placeWeek;$('mineT').textContent=`${m.name}: Platz ${m.placeWeek} in dieser Woche, Platz ${m.placeAll} gesamt. Rang: ${tier(m.total)}. Die Wochenwertung beginnt jeden Montag neu.`}
+ const box=$('lb');box.textContent='';if(!lb)return;const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+ const add=(r,i)=>{const mine=m&&r.name===m.name,d=el('div',null,'pl p'+i+(mine?' me':'')+(i>99?' big':'')),a=el('div'),v=el('strong',fmt(per==='week'?r.weekly:r.total));a.append(el('b',r.name+(mine?' (du)':'')),el('small',tier(r.total)));v.append(el('small','geerntet'));d.append(el('i',i),a,v);box.append(d)};
+ lb[per].forEach((r,i)=>add(r,i+1));if(m&&!lb[per].some(r=>r.name===m.name))add(m,per==='week'?m.placeWeek:m.placeAll);
+ if(!box.children.length)box.append(el('p',per==='week'?'Diese Woche hat noch niemand geerntet. Sei die Nummer 1!':'Noch niemand dabei. Sei die Nummer 1!','card'))}
+$('joinB').onclick=async()=>{const n=$('nick').value.normalize('NFKC').replace(/\s+/g,' ').trim();if(!/^[\p{L}\p{N} _.!-]{2,16}$/u.test(n)){$('lbE').textContent=ERR.name;return}$('joinB').disabled=true;if(await sync(n)){const was=ren;ren=0;drawLb();toast(was?'Name geändert':'Du bist dabei!',was?'':'Ernte, was das Feld hergibt.')}$('joinB').disabled=false};
+$('nick').onkeydown=e=>{if(e.key==='Enter')$('joinB').click()};
+$('ren').onclick=()=>{ren=1;$('nick').value=me.name;drawLb();$('nick').focus()};
+let bye=0;$('leave').onclick=async()=>{if(!bye){bye=1;$('leave').textContent='Sicher?';setTimeout(()=>{bye=0;$('leave').textContent='Austreten'},3000);return}bye=0;$('leave').textContent='Austreten';try{lb=await rpc({id:me.id,leave:true});me=null;keepMe()}catch(e){$('lbE').textContent=ERR[e]}drawLb()};
+for(const b of $('per').children)b.onclick=()=>{per=b.dataset.p;drawLb()};
+$('rank').onclick=()=>setTab('rang');
 for(const u of GU)$('b-g'+u.id).onclick=()=>{const c=gCost(u);if(free()<c||S.gu[u.id]>=u.max)return;S.spent+=c;S.gu[u.id]++;beep(780,.12,.05);ui();save()};
 for(const b of $('hats').children)b.onclick=()=>{S.hat=+b.dataset.i;enno.jump=1;beep(600,.1,.05);ui();save()};
 const set=(e,t)=>{if(e.textContent!==t)e.textContent=t}, html=(e,t)=>{if(e._h!==t){e._h=t;e.innerHTML=t}};
@@ -459,12 +500,12 @@ let sure=0;const calmRs=()=>{sure=0;$('rs').textContent='Spielstand löschen'};
 $('menu').onclick=()=>{calmRs();$('code').value='';$('mn').showModal();ui()};
 $('mTon').onclick=()=>$('snd').onclick();$('mMus').onclick=()=>{S.mus=S.mus?0:1;ui();save()};
 const say2=(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=t;setTimeout(()=>b.textContent=o,1800)};
-$('cpy').onclick=async e=>{const b=e.currentTarget;save();$('code').value=btoa(JSON.stringify(S));$('code').select();try{await navigator.clipboard.writeText($('code').value);say2(b,'Kopiert!')}catch(e){say2(b,'Ist markiert!')}};
-$('imp').onclick=e=>{const b=e.currentTarget;try{const o=JSON.parse(atob($('code').value.trim()));if(o.v!==1)throw 0;restart(clean(o));toast('Spielstand geladen','Weiter geht’s!')}catch(x){say2(b,'Code ungültig')}};$('mnX').onclick=()=>$('mn').close();
+$('cpy').onclick=async e=>{const b=e.currentTarget;save();$('code').value=btoa(JSON.stringify({...S,rid:me?.id}));$('code').select();try{await navigator.clipboard.writeText($('code').value);say2(b,'Kopiert!')}catch(e){say2(b,'Ist markiert!')}};
+$('imp').onclick=e=>{const b=e.currentTarget;try{const o=JSON.parse(atob($('code').value.trim()));if(o.v!==1)throw 0;restart(clean(o));if(/^[0-9a-f-]{36}$/.test(o.rid)){me={id:o.rid,name:''};keepMe();lb=null;sync()}toast('Spielstand geladen','Weiter geht’s!')}catch(x){say2(b,'Code ungültig')}};$('mnX').onclick=()=>$('mn').close();
 const restart=o=>{S={...fresh(),...o};truck=crow=null;truckT=30;crowT=45;for(const p of plots){p.g=0;p.by=null}workers.length=1;Object.assign(enno,mk('enno',60,20));boost=0;golden=null;start4();$('mn').close();ui();save()};
 const start4=()=>plots.slice(0,4).forEach((p,i)=>p.g=[1,.8,.55,.3][i]);
 $('prB').onclick=()=>{const n=gain();if(n){restart({gold:S.gold+n,spent:S.spent,gu:S.gu,all:{...S.all,sold:S.all.sold+1},ach:S.ach,hat:S.hat,day:S.day,streak:S.streak,mute:S.mute,mus:S.mus,coins:S.gu.start?50*Math.pow(10,S.gu.start):0,lv:{...fresh().lv,sq:S.gu.team}});setTab('hof');talk('Neuer Hof, neues Glück!')}};
-$('rs').onclick=()=>{if(!sure){sure=1;$('rs').textContent='Wirklich alles löschen?';return}restart({})};
+$('rs').onclick=()=>{if(!sure){sure=1;$('rs').textContent='Wirklich alles löschen?';return}restart({});if(me){rpc({id:me.id,leave:true}).catch(()=>{});me=null;lb=null;keepMe();drawLb()}};
 
 /* ---------- Speichern ---------- */
 const save=()=>{S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -476,10 +517,10 @@ const dkey=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;let dayR=nul
 function daily(){const now=new Date(),t=dkey(now);if(S.day===t||$('off').open||$('day').open)return;const y=new Date(now.getFullYear(),now.getMonth(),now.getDate()-1),k=S.day===dkey(y)?S.streak%7+1:1;
  dayR={t,k,m:Math.floor((rate()*120+20)*k),g:k===7?3:0};$('days').innerHTML=[1,2,3,4,5,6,7].map(i=>`<span class="${i<k?'ok':i===k?'now':''}">${i}</span>`).join('');$('dayT').textContent=`Tag ${k}: ${fmt(dayR.m)} Münzen${dayR.g?' und 3 goldene Erdnüsse':''}`;$('day').showModal()}
 $('dayB').onclick=()=>$('day').close();$('day').addEventListener('close',()=>{if(!dayR)return;S.day=dayR.t;S.streak=dayR.k;S.gold+=dayR.g;earn(dayR.m);dayR=null;ui();save()});
-$('go').onclick=()=>{$('start').classList.add('go');setTimeout(()=>{$('start').hidden=true;gone(wait);wait=0;if(!$('off').open)daily()},calm?0:400)};let wait=0;
+$('go').onclick=()=>{$('start').classList.add('go');setTimeout(()=>{$('start').hidden=true;if(me)sync();gone(wait);wait=0;if(!$('off').open)daily()},calm?0:400)};let wait=0;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else{if($('start').hidden)gone((Date.now()-S.t)/1000);S.t=Date.now();last=performance.now()}});
 let last=performance.now(),uiT=0,svT=0;
-function frame(t){const dt=Math.min(.1,(t-last)/1000);last=t;step(dt);draw();music();{const d=S.coins-shown;if(d>S.coins*.02+1&&!$('coins').classList.contains('pop')){$('coins').classList.add('pop');setTimeout(()=>$('coins').classList.remove('pop'),260)}shown=Math.abs(d)<1?S.coins:shown+d*Math.min(1,dt*9);set($('coins'),fmt(shown))}for(const u of PROD)if(tab==='fab')$('f-'+u.id).style.width=(S.lv[u.id]?(fabT[u.id]||0)/u.s*100:0)+'%';if((uiT+=dt)>.2){uiT=0;if($('start').hidden)checkAch();ui()}if((svT+=dt)>5){svT=0;save()}requestAnimationFrame(frame)}
+function frame(t){const dt=Math.min(.1,(t-last)/1000);last=t;step(dt);draw();music();{const d=S.coins-shown;if(d>S.coins*.02+1&&!$('coins').classList.contains('pop')){$('coins').classList.add('pop');setTimeout(()=>$('coins').classList.remove('pop'),260)}shown=Math.abs(d)<1?S.coins:shown+d*Math.min(1,dt*9);set($('coins'),fmt(shown))}for(const u of PROD)if(tab==='fab')$('f-'+u.id).style.width=(S.lv[u.id]?(fabT[u.id]||0)/u.s*100:0)+'%';if((uiT+=dt)>.2){uiT=0;if($('start').hidden)checkAch();ui()}if((svT+=dt)>5){svT=0;save()}if((lbT+=dt)>(tab==='rang'?10:30)&&$('start').hidden){lbT=0;if(me||tab==='rang')sync()}requestAnimationFrame(frame)}
 function boot(d){let o=d&&d.v?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(o&&o.v===1)S=clean(o);
  start4();active().forEach((p,i)=>{if(i>3)p.g=Math.random()});size();setAmt(1);setTab('hof');shown=S.coins;if(o)wait=(Date.now()-S.t)/1000;last=performance.now();requestAnimationFrame(frame)}
